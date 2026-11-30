@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HUGO_VERSION: 0.168.0
+  HUGO_VERSION: 0.170.1
   # the VPS host key, from ssh-keyscan, checked against an existing known_hosts
   VPS_HOST: 2.24.53.98
   VPS_HOST_KEY: "2.24.53.98 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJYtm+mPAq+QOkDoPTp4dYES4RFvFJcDGZOG9DpsE0nK"
@@ -27,9 +27,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Hugo
+        # the archive is checked against the release's checksums file before it is extracted
+        working-directory: ${{ runner.temp }}
         run: |
-          curl -sSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" | tar -xz -C "$RUNNER_TEMP" hugo
-          "$RUNNER_TEMP/hugo" version
+          archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          curl -fsSLO "$base/$archive"
+          curl -fsSLO "$base/hugo_${HUGO_VERSION}_checksums.txt"
+          grep " ${archive}\$" "hugo_${HUGO_VERSION}_checksums.txt" > hugo.sha256
+          test "$(wc -l < hugo.sha256)" = 1
+          sha256sum -c hugo.sha256
+          tar -xzf "$archive" hugo
+          ./hugo version
       - name: Build
         run: |
           "$RUNNER_TEMP/hugo" --minify --panicOnWarning
