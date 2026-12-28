@@ -5,7 +5,7 @@ Une page d'accueil qui présente toutes les réalisations (jeux, outils pour DCS
 
 ## Construire
 
-Le site est construit avec [Hugo](https://gohugo.io) 0.170.1, sans thème ni dépendance.
+Le site est construit avec [Hugo](https://gohugo.io) 0.173.2, sans thème ni dépendance.
 
 ```bash
 hugo server                        # aperçu sur http://localhost:1313

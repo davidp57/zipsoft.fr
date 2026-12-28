@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{{ if .IsHome }}zipsoft — {{ site.Params.author }}{{ else }}{{ .Title }} — zipsoft{{ end }}</title>
-  {{- $description := .Params.description | default .Summary | plainify | truncate 160 }}
+  {{- $description := .Description | default .Summary | plainify | truncate 160 }}
   <meta name="description" content="{{ $description }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   {{- range .AllTranslations }}
