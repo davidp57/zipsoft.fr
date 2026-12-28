@@ -25,7 +25,7 @@ jobs:
   site:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Hugo
         # the archive is checked against the release's checksums file before it is extracted
         working-directory: ${{ runner.temp }}
