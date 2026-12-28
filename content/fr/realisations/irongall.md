@@ -10,5 +10,5 @@ links:
   discord: "https://discord.gg/EhGnp6CqnS"
 ---
 
-Un nonogramme incrémental : résoudre des grilles à l'encre pour rembourser les 250 millions de florins de dette d'un maître écrivain disparu.
-Gratuit pour Windows, en français, anglais, allemand et espagnol.
+Un nonogramme incrémental : résoudre des grilles à l'encre pour rembourser les 5 milliards de florins de dette d'un maître écrivain disparu.
+Démo gratuite pour Windows et Linux, jeu complet en vente sur itch.io, en français, anglais, allemand et espagnol.
